@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset for fixed header when scrolling to section anchors */
+section[id],
+[id='hero'] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  @apply bg-black text-gray-100 font-sans overflow-x-hidden;
+}
+
+a {
+  @apply relative no-underline;
+}
+
+a::after {
+  content: '';
+  @apply absolute bottom-0 left-0 h-px bg-gray-300 w-0 transition-all duration-300;
+}
+
+a:hover::after {
+  @apply w-full;
+}
+
+/* Hide scrollbar but keep functionality */
+html {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
